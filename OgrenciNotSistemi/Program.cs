@@ -110,6 +110,15 @@ namespace OgrenciNotSistemi
                 Console.WriteLine("[Hata] Öğrenci numarası boş bırakılamaz.");
                 return;
             }
+            for (int i = 0; i < ogrenciSayisi; i++)
+            {
+            if (string.Equals(ogrenciNumaralari[i], numara,
+                      StringComparison.OrdinalIgnoreCase))
+            {
+                Console.WriteLine("[Hata] Bu öğrenci numarası zaten kayıtlı.");
+                return;
+        }
+}
 
             Console.Write("Adı Soyadı: ");
             string adSoyad = Console.ReadLine()?.Trim() ?? "";
