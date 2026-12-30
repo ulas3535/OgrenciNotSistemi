@@ -110,6 +110,15 @@ namespace OgrenciNotSistemi
                 Console.WriteLine("[Hata] Öğrenci numarası boş bırakılamaz.");
                 return;
             }
+            for (int i = 0; i < ogrenciSayisi; i++)
+            {
+            if (string.Equals(ogrenciNumaralari[i], numara,
+                      StringComparison.OrdinalIgnoreCase))
+            {
+                Console.WriteLine("[Hata] Bu öğrenci numarası zaten kayıtlı.");
+                return;
+        }
+}
 
             Console.Write("Adı Soyadı: ");
             string adSoyad = Console.ReadLine()?.Trim() ?? "";
@@ -357,6 +366,19 @@ namespace OgrenciNotSistemi
             if (silinecekIndex == -1)
             {
                 Console.WriteLine("Bu numaraya sahip bir öğrenci bulunamadı.");
+                return;
+            }
+            
+            Console.WriteLine("Silinecek öğrenci: "
+                  + ogrenciAdlari[silinecekIndex]);
+
+            Console.Write("Silmek istediğinize emin misiniz? (E/H): ");
+
+            string onay = Console.ReadLine()?.Trim().ToUpper() ?? "";
+
+            if (onay != "E")
+            {
+                Console.WriteLine("Silme işlemi iptal edildi.");
                 return;
             }
 
