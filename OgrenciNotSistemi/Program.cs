@@ -368,6 +368,19 @@ namespace OgrenciNotSistemi
                 Console.WriteLine("Bu numaraya sahip bir öğrenci bulunamadı.");
                 return;
             }
+            
+            Console.WriteLine("Silinecek öğrenci: "
+                  + ogrenciAdlari[silinecekIndex]);
+
+            Console.Write("Silmek istediğinize emin misiniz? (E/H): ");
+
+            string onay = Console.ReadLine()?.Trim().ToUpper() ?? "";
+
+            if (onay != "E")
+            {
+                Console.WriteLine("Silme işlemi iptal edildi.");
+                return;
+            }
 
             for (int i = silinecekIndex; i < ogrenciSayisi - 1; i++)
             {
